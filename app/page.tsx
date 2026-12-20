@@ -5,7 +5,6 @@ import { Hakkimizda } from "@/components/Hakkimizda";
 import { Header } from "@/components/Header";
 import { IsletmeSemasi } from "@/components/IsletmeSemasi";
 import { KaydirmaAnimasyonu } from "@/components/KaydirmaAnimasyonu";
-import { OneCikanlar } from "@/components/OneCikanlar";
 import { Ziyaret } from "@/components/Ziyaret";
 
 export default function Page() {
@@ -16,7 +15,6 @@ export default function Page() {
       <main>
         <Giris />
         <Hakkimizda />
-        <OneCikanlar />
         <FiyatListesi />
         <Ziyaret />
       </main>

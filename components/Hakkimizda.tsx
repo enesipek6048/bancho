@@ -1,10 +1,3 @@
-const TABELALAR = [
-  "Bambu duvarlar",
-  "Dekoratif tabelalar",
-  "Gece yarısına kadar açık",
-  "Samimi ortam",
-];
-
 export function Hakkimizda() {
   return (
     <section id="hakkimizda" className="hakkimizda">
@@ -15,15 +8,6 @@ export function Hakkimizda() {
           Bancho&apos;da günün her saati için bir bahane var. Kapımız her gün sabah 10&apos;dan
           gece yarısına kadar açık.
         </p>
-      </div>
-      <div className="duvar">
-        <ul className="kap tabelalar">
-          {TABELALAR.map((t) => (
-            <li key={t} className="tabela gorun">
-              {t}
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

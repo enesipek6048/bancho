@@ -8,7 +8,6 @@ import logo from "@/public/logo.png";
 const BAGLANTILAR = [
   { href: "#giris", ad: "Giriş" },
   { href: "#hakkimizda", ad: "Hakkımızda" },
-  { href: "#one-cikanlar", ad: "Öne çıkanlar" },
   { href: "#fiyatlar", ad: "Fiyat listesi" },
   { href: "#ziyaret", ad: "Ziyaret" },
 ];
