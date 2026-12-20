@@ -8,7 +8,7 @@ const TABELALAR = [
 export function Hakkimizda() {
   return (
     <section id="hakkimizda" className="hakkimizda">
-      <div className="kap hakkimizda-metin">
+      <div className="kap hakkimizda-metin gorun">
         <h2>Niksar&apos;ın kahve molası</h2>
         <p>
           Sabah ilk kahven, öğlen tatlı bir kruvasan, akşam arkadaşlarla uzun bir sohbet.
@@ -19,7 +19,7 @@ export function Hakkimizda() {
       <div className="duvar">
         <ul className="kap tabelalar">
           {TABELALAR.map((t) => (
-            <li key={t} className="tabela">
+            <li key={t} className="tabela gorun">
               {t}
             </li>
           ))}

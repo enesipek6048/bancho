@@ -6,9 +6,9 @@ export function Ziyaret() {
   return (
     <section id="ziyaret" className="bolum ziyaret">
       <div className="kap">
-        <h2>Ziyaret</h2>
+        <h2 className="gorun">Ziyaret</h2>
         <div className="ziyaret-izgara">
-          <div className="ziyaret-bilgi">
+          <div className="ziyaret-bilgi gorun">
             <dl>
               <div>
                 <dt>Adres</dt>
@@ -42,7 +42,7 @@ export function Ziyaret() {
               Haritada aç
             </a>
           </div>
-          <div className="saat-karti">
+          <div className="saat-karti gorun">
             <h3>Çalışma saatleri</h3>
             <SaatTablosu />
           </div>

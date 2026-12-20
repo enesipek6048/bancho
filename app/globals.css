@@ -804,6 +804,209 @@ address {
   }
 }
 
+
+/* ───────── Animasyonlar ─────────
+   Hepsi prefers-reduced-motion: no-preference içinde; hareketi kapatan
+   kullanıcıda ve JS çalışmazsa sayfa tamamen durağan ve görünür kalır. */
+
+.kamislar {
+  position: relative;
+}
+
+.cekirdekler {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* CSS ile çizilmiş kahve çekirdeği: oval + ortadan geçen kıvrık çizgi */
+.cekirdek {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(18px * var(--b));
+  height: calc(24px * var(--b));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8a5a3c, #5b3420 70%);
+  box-shadow: 0 3px 6px rgb(23 63 58 / 0.18);
+  opacity: 0;
+}
+
+.cekirdek::after {
+  content: "";
+  position: absolute;
+  inset: 12% 44%;
+  border-radius: 40%;
+  background: #3a1f12;
+  transform: rotate(8deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Giriş metni sırayla aşağıdan gelir */
+  .giris-gir {
+    animation: yukari-gel 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .giris-metin > .giris-gir:nth-child(2) { animation-delay: 0.12s; }
+  .giris-metin > .giris-gir:nth-child(3) { animation-delay: 0.28s; }
+  .giris-metin > .giris-gir:nth-child(4) { animation-delay: 0.4s; }
+
+  /* Kamışlar büyüdükten sonra rüzgârda hafifçe sallanır */
+  /* Büyüme "scale", sallanma "rotate" özelliğini kullanır; birbirini ezmez */
+  .kamis {
+    animation:
+      kamis-buyu 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      sallan 5.5s ease-in-out infinite alternate;
+    animation-delay: calc(var(--sira) * 60ms), calc(var(--sira) * -0.7s);
+  }
+
+  .kamis-yaprakli::before {
+    animation: yaprak-sol 3.2s ease-in-out infinite alternate;
+  }
+  .kamis-yaprakli::after {
+    animation: yaprak-sag 3.6s ease-in-out infinite alternate;
+  }
+
+  /* Çekirdekler belirip süzülür, dönerek kaybolur */
+  .cekirdek {
+    animation: suzul 7s ease-in-out infinite;
+    animation-delay: calc(1s + var(--g));
+  }
+
+  /* Asılı tabelalar çivisinden sarkaç gibi sallanır */
+  .tabela {
+    animation: sarkac 4.2s ease-in-out infinite alternate;
+  }
+  .tabela:nth-child(2) { animation-duration: 4.8s; animation-delay: -1.2s; }
+  .tabela:nth-child(3) { animation-duration: 3.9s; animation-delay: -2.1s; }
+  .tabela:nth-child(4) { animation-duration: 4.5s; animation-delay: -0.6s; }
+
+  /* Kruvasanın üstünde tüten buhar */
+  .buhar i {
+    animation: tut 2.8s ease-out infinite;
+  }
+  .buhar i:nth-child(2) { animation-delay: 0.9s; }
+  .buhar i:nth-child(3) { animation-delay: 1.8s; }
+
+  /* Sekme değişince liste yumuşakça gelir */
+  .fiyat-paneli {
+    animation: yukari-gel 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* Kaydırınca belirme */
+  .kaydirma-anim .gorun {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .kaydirma-anim .gorun.gorundu {
+    opacity: 1;
+    transform: none;
+  }
+  /* Tabela sallanırken kendi transform'unu kullanır; belirmeyi opaklıkla yapar */
+  .kaydirma-anim .tabela.gorun {
+    transform: none;
+    transition: opacity 0.6s ease;
+  }
+  .kaydirma-anim .tabela.gorun:nth-child(2) { transition-delay: 0.1s; }
+  .kaydirma-anim .tabela.gorun:nth-child(3) { transition-delay: 0.2s; }
+  .kaydirma-anim .tabela.gorun:nth-child(4) { transition-delay: 0.3s; }
+  .kaydirma-anim .urun-karti.gorun:nth-child(2) { transition-delay: 0.12s; }
+
+  /* Fareyle üzerine gelince */
+  @media (hover: hover) {
+    .dugme:hover {
+      transform: translateY(-2px);
+    }
+    .urun-karti {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.7s ease;
+    }
+    .kaydirma-anim .urun-karti.gorun.gorundu:hover,
+    .urun-karti:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgb(23 63 58 / 0.12);
+    }
+    .urun-karti:hover .kruvasan {
+      animation: zipla 0.6s ease;
+    }
+  }
+}
+
+.kruvasan-kap {
+  position: relative;
+}
+
+.buhar {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  display: flex;
+  gap: 14px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.buhar i {
+  display: block;
+  width: 8px;
+  height: 34px;
+  border-radius: 8px;
+  border-left: 3px solid rgb(19 168 141 / 0.55);
+  opacity: 0;
+}
+
+@keyframes yukari-gel {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes kamis-buyu {
+  from { scale: 1 0; }
+  to { scale: 1 1; }
+}
+
+@keyframes sallan {
+  from { rotate: -1.2deg; }
+  to { rotate: 1.2deg; }
+}
+
+@keyframes yaprak-sol {
+  from { transform: rotate(-30deg); }
+  to { transform: rotate(-12deg); }
+}
+
+@keyframes yaprak-sag {
+  from { transform: rotate(14deg); }
+  to { transform: rotate(32deg); }
+}
+
+@keyframes suzul {
+  0% { opacity: 0; transform: translateY(26px) rotate(0deg); }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-34px) rotate(200deg); }
+}
+
+@keyframes sarkac {
+  from { transform: rotate(-2.6deg); }
+  to { transform: rotate(2.6deg); }
+}
+
+@keyframes tut {
+  0% { opacity: 0; transform: translateY(10px) scaleY(0.6) skewX(0deg); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-26px) scaleY(1.1) skewX(-14deg); }
+}
+
+@keyframes zipla {
+  0%, 100% { transform: none; }
+  40% { transform: translateY(-8px) rotate(-3deg); }
+  70% { transform: translateY(0) rotate(2deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

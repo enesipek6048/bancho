@@ -19,6 +19,15 @@ const KAMISLAR = [
   [64, 1],
 ];
 
+// Kamışların üstünde süzülen kahve çekirdekleri: [sol %, üst %, boyut, gecikme sn]
+const CEKIRDEKLER = [
+  [8, 6, 1, 0],
+  [30, 18, 0.8, 1.6],
+  [52, 4, 1.15, 0.8],
+  [70, 22, 0.9, 2.4],
+  [88, 8, 1, 1.2],
+];
+
 export function Giris() {
   return (
     <section id="giris" className="giris">
@@ -26,13 +35,15 @@ export function Giris() {
         <Image
           src={logo}
           alt={`${isletme.ad} logosu`}
-          className="giris-logo"
+          className="giris-logo giris-gir"
           sizes="(min-width: 900px) 340px, 240px"
           priority
         />
-        <h1>Kahven hazır, kruvasanın sıcak.</h1>
-        <AcikDurumu />
-        <div className="dugmeler">
+        <h1 className="giris-gir">Kahven hazır, kruvasanın sıcak.</h1>
+        <div className="giris-gir">
+          <AcikDurumu />
+        </div>
+        <div className="dugmeler giris-gir">
           <a className="dugme dugme-ana" href={isletme.haritaLinki} target="_blank" rel="noopener noreferrer">
             Yol tarifi
           </a>
@@ -42,6 +53,15 @@ export function Giris() {
         </div>
       </div>
       <div className="kamislar" aria-hidden="true">
+        <div className="cekirdekler">
+          {CEKIRDEKLER.map(([x, y, boy, gecikme], i) => (
+            <span
+              key={i}
+              className="cekirdek"
+              style={{ "--x": `${x}%`, "--y": `${y}%`, "--b": boy, "--g": `${gecikme}s` } as CSSProperties}
+            />
+          ))}
+        </div>
         {KAMISLAR.map(([boy, en], i) => (
           <span
             key={i}

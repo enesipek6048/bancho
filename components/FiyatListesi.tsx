@@ -109,7 +109,7 @@ export function FiyatListesi() {
   return (
     <section id="fiyatlar" className="bolum fiyatlar">
       <div className="kap">
-        <h2>Fiyat listesi</h2>
+        <h2 className="gorun">Fiyat listesi</h2>
         <div className="sekmeler" role="tablist" aria-label="Menü kategorileri">
           {SEKMELER.map((s, i) => (
             <button
@@ -132,10 +132,11 @@ export function FiyatListesi() {
           ))}
         </div>
         <div
+          key={aktif}
           id="fiyat-paneli"
           role="tabpanel"
           aria-labelledby={`sekme-${aktif}`}
-          className={aktif === "tumu" ? "kategori-izgara" : "kategori-tek"}
+          className={`fiyat-paneli ${aktif === "tumu" ? "kategori-izgara" : "kategori-tek"}`}
         >
           {gorunen.map((k) => (
             <KategoriTablosu key={k.id} kategori={k} />

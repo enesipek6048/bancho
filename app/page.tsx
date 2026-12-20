@@ -4,6 +4,7 @@ import { Giris } from "@/components/Giris";
 import { Hakkimizda } from "@/components/Hakkimizda";
 import { Header } from "@/components/Header";
 import { IsletmeSemasi } from "@/components/IsletmeSemasi";
+import { KaydirmaAnimasyonu } from "@/components/KaydirmaAnimasyonu";
 import { OneCikanlar } from "@/components/OneCikanlar";
 import { Ziyaret } from "@/components/Ziyaret";
 
@@ -20,6 +21,7 @@ export default function Page() {
         <Ziyaret />
       </main>
       <Footer />
+      <KaydirmaAnimasyonu />
     </>
   );
 }

@@ -61,11 +61,18 @@ export function OneCikanlar() {
   return (
     <section id="one-cikanlar" className="bolum one-cikanlar">
       <div className="kap">
-        <h2>Öne çıkanlar</h2>
+        <h2 className="gorun">Öne çıkanlar</h2>
         <ul className="urun-kartlari">
           {oneCikanlar.map((u) => (
-            <li key={u.ad} className="urun-karti">
-              <Kruvasan cesit={u.cesit} />
+            <li key={u.ad} className="urun-karti gorun">
+              <div className="kruvasan-kap">
+                <span className="buhar" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <Kruvasan cesit={u.cesit} />
+              </div>
               <h3>{u.ad}</h3>
               <p>{u.aciklama}</p>
             </li>
