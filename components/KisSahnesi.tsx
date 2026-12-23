@@ -65,16 +65,8 @@ const TANELER = [
   [74, 10, 0.7],
 ] as const;
 
-function hexRgb(h: string) {
-  const n = parseInt(h.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-function karistir(a: string, b: string, t: number) {
-  const x = hexRgb(a);
-  const y = hexRgb(b);
-  return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(" ")})`;
-}
+// Her içeceğin yazı ve vurgu rengi kendi öğelerine sabit verilir.
+const renkler = (x: (typeof ICECEKLER)[number]) => ({ "--yazi": x.yazi, "--vurgu": x.vurgu }) as CSSProperties;
 
 // Yumuşak geçiş: 0..1 arası düz ilerlemeyi uçlarda yavaşlatır
 const yumusat = (t: number) => t * t * (3 - 2 * t);
@@ -88,13 +80,22 @@ export function KisSahnesi() {
     if (!el) return;
     const ogeler = Array.from(el.querySelectorAll<HTMLElement>("[data-sira]"));
     const son = ICECEKLER.length - 1;
+    const zeminler = Array.from(el.querySelectorAll<HTMLElement>("[data-zemin]"));
+    const kupalar = Array.from(el.querySelectorAll<HTMLElement>(".kis-kupa"));
+    const ilerleme = el.querySelector<HTMLElement>(".kis-ilerleme span");
     let kare = 0;
     let onceki = -1;
+    let sonP = -1;
+    // Telefonda akıcı kalsın diye her karede yalnızca opaklık ve konum değişir:
+    // renkler karışmaz (her içeceğin zemini ayrı katman, üst üste solar), stil
+    // değişkenleri de bölümün tamamına değil yalnızca hareket eden öğelere yazılır.
     const guncelle = () => {
       kare = 0;
       const r = el.getBoundingClientRect();
       const yol = el.offsetHeight - window.innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, yol)));
+      if (p === sonP) return; // bölüm ekran dışındayken hiçbir şey yazılmaz
+      sonP = p;
       // t: 0 → Dark Latte, 1 → Salep, 2 → Ube. Her içecekte biraz durur, aralarda akar.
       const ham = p * (son + 0.6) - 0.3;
       const taban = Math.min(son, Math.max(0, Math.floor(ham)));
@@ -102,17 +103,17 @@ export function KisSahnesi() {
       const gecis = taban >= son ? 0 : yumusat(Math.min(1, Math.max(0, (kesir - 0.35) / 0.65)));
       const t = taban + gecis;
 
-      const a = ICECEKLER[taban];
-      const b = ICECEKLER[Math.min(son, taban + 1)];
-      el.style.setProperty("--p", p.toFixed(4));
-      el.style.setProperty("--zemin", karistir(a.zemin, b.zemin, gecis));
-      el.style.setProperty("--yazi", karistir(a.yazi, b.yazi, gecis));
-      el.style.setProperty("--vurgu", karistir(a.vurgu, b.vurgu, gecis));
+      zeminler.forEach((z, n) => {
+        if (n > 0) z.style.opacity = String(Math.min(1, Math.max(0, t - n + 1)).toFixed(3));
+      });
       for (const o of ogeler) {
         const d = t - Number(o.dataset.sira);
         o.style.setProperty("--d", d.toFixed(4));
         o.style.setProperty("--ad", Math.abs(d).toFixed(4));
       }
+      const salinim = (Math.sin(p * 18.85) * 8).toFixed(2);
+      for (const k of kupalar) k.style.setProperty("--salinim", `${salinim}px`);
+      if (ilerleme) ilerleme.style.transform = `scaleX(${p.toFixed(4)})`;
       const yakin = Math.round(t);
       if (yakin !== onceki) {
         onceki = yakin;
@@ -124,24 +125,36 @@ export function KisSahnesi() {
     };
     guncelle();
     window.addEventListener("scroll", kaydir, { passive: true });
-    window.addEventListener("resize", kaydir);
+    const boyut = () => {
+      sonP = -1;
+      kaydir();
+    };
+    window.addEventListener("resize", boyut);
     return () => {
       window.removeEventListener("scroll", kaydir);
-      window.removeEventListener("resize", kaydir);
+      window.removeEventListener("resize", boyut);
       cancelAnimationFrame(kare);
     };
   }, []);
 
   return (
     <section id="kis" ref={kap} className="kis" aria-labelledby="kis-baslik">
-      <div className="kis-sabit">
+      <div
+        className="kis-sabit"
+        style={{ "--yazi": ICECEKLER[aktif].yazi, "--vurgu": ICECEKLER[aktif].vurgu } as CSSProperties}
+      >
+        <div className="kis-zeminler" aria-hidden="true">
+          {ICECEKLER.map((x, n) => (
+            <span key={x.id} data-zemin={n} style={{ background: x.zemin, opacity: n === 0 ? 1 : 0 }} />
+          ))}
+        </div>
         <h2 id="kis-baslik" className="kis-etiket">
           Kış lezzetleri <span>{String(aktif + 1).padStart(2, "0")} / 03</span>
         </h2>
 
         <div className="kis-adlar" aria-hidden="true">
           {ICECEKLER.map((x, n) => (
-            <p key={x.id} className="kis-ad" data-sira={n}>
+            <p key={x.id} className="kis-ad" data-sira={n} style={renkler(x)}>
               {x.ad}
             </p>
           ))}
@@ -149,7 +162,7 @@ export function KisSahnesi() {
 
         <div className="kis-bardak" aria-hidden="true">
           {ICECEKLER.map((x, n) => (
-            <div key={x.id} className="kis-kupa" data-sira={n}>
+            <div key={x.id} className="kis-kupa" data-sira={n} style={renkler(x)}>
               {TANELER.map(([tx, ty, tb], k) => (
                 <span
                   key={k}
@@ -164,7 +177,7 @@ export function KisSahnesi() {
 
         <ul className="kis-bilgiler">
           {ICECEKLER.map((x, n) => (
-            <li key={x.id} className="kis-bilgi" data-sira={n} aria-hidden={n !== aktif}>
+            <li key={x.id} className="kis-bilgi" data-sira={n} aria-hidden={n !== aktif} style={renkler(x)}>
               <p className="kis-ust">{x.ust}</p>
               <h3>{x.ad}</h3>
               <p>{x.aciklama}</p>

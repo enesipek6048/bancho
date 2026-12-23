@@ -16,6 +16,7 @@ export function Hakkimizda() {
       return;
     }
     let kare = 0;
+    let son = "";
     const kelimeSayisi = el.querySelectorAll(".kelime").length;
     const guncelle = () => {
       kare = 0;
@@ -23,7 +24,10 @@ export function Hakkimizda() {
       const h = window.innerHeight;
       // Paragraf ekranın altından girince başlar, ortasını geçince biter
       const p = Math.min(1, Math.max(0, (h * 0.9 - r.top) / (h * 0.55 + r.height * 0.5)));
-      el.style.setProperty("--dolu", String(Math.round(p * kelimeSayisi)));
+      const dolu = String(Math.round(p * kelimeSayisi));
+      if (dolu === son) return;
+      son = dolu;
+      el.style.setProperty("--dolu", dolu);
     };
     const kaydir = () => {
       if (!kare) kare = requestAnimationFrame(guncelle);

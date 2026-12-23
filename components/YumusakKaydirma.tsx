@@ -4,11 +4,12 @@ import Lenis from "lenis";
 import { useEffect } from "react";
 import { lenisAyarla } from "@/lib/kaydirma";
 
-// Sayfa kaydırmasını yumuşatır; menü linkleri de yumuşak kayar.
-// Hareketi azaltan kullanıcıda tarayıcının kendi kaydırması kalır.
+// Bilgisayarda sayfa kaydırmasını yumuşatır; menü linkleri de yumuşak kayar.
 export function YumusakKaydirma() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Telefonda tarayıcının kendi kaydırması zaten akıcı; Lenis yalnızca fare/touchpad'li
+    // cihazlarda çalışır. Hareketi azaltan kullanıcıda hiç çalışmaz.
+    if (!window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
     const lenis = new Lenis({ lerp: 0.085, anchors: { offset: -72 }, smoothWheel: true });
     lenisAyarla(lenis);
     document.documentElement.classList.add("yumusak");

@@ -287,6 +287,7 @@ address {
 
 .giris-baslik .satir {
   display: block;
+  will-change: transform;
   transform: translateX(calc(var(--k) * -26vw));
 }
 
@@ -314,6 +315,7 @@ address {
   translate: -50% -50%;
   transform: translateY(calc(var(--k) * -18vh)) rotate(calc(var(--k) * -16deg)) scale(calc(1 + var(--k) * 0.12));
   filter: drop-shadow(0 30px 40px rgb(42 26 18 / 0.22));
+  will-change: transform;
 }
 
 .cekirdek {
@@ -327,6 +329,7 @@ address {
   box-shadow: 0 8px 14px rgb(42 26 18 / 0.2);
   rotate: var(--d);
   transform: translateY(calc(var(--k) * var(--h) * -40vh));
+  will-change: transform;
 }
 
 .cekirdek::after {
@@ -378,13 +381,24 @@ address {
    ve --ad (mutlak uzaklık) yazar; aşağıdaki kurallar bunlardan hareket üretir. */
 
 .kis {
-  --p: 0;
-  --zemin: #33201a;
   --yazi: #f6eee2;
   --vurgu: #e8b45a;
   position: relative;
   height: 360svh;
-  background: var(--zemin);
+  background: #33201a;
+}
+
+/* Her içeceğin zemini ayrı bir katman; geçişte yalnızca opaklık değişir (telefonda ucuz). */
+.kis-zeminler {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.kis-zeminler span {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
 }
 
 .kis [data-sira] {
@@ -422,6 +436,7 @@ address {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--vurgu);
+  transition: color 0.5s ease;
 }
 
 .kis-etiket span {
@@ -431,6 +446,7 @@ address {
 .kis-adlar {
   position: absolute;
   inset: 0;
+  z-index: 1;
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -466,7 +482,7 @@ address {
   opacity: clamp(0, 1.15 - var(--ad) * 1.3, 1);
   transform:
     translateX(calc(var(--d) * -78vw))
-    translateY(calc(var(--ad) * 60px + sin(var(--p) * 18.85) * 8px))
+    translateY(calc(var(--ad) * 60px + var(--salinim, 0px)))
     rotate(calc(var(--d) * 32deg - 4deg));
   will-change: transform, opacity;
 }
@@ -516,6 +532,7 @@ address {
 
 .kis-bilgi {
   grid-area: 1 / 1;
+  color: var(--yazi);
   display: grid;
   gap: 6px;
   text-align: center;
@@ -548,11 +565,14 @@ address {
 }
 
 .kis-ilerleme {
+  position: relative;
+  z-index: 3;
   max-width: 1180px;
   width: 100%;
   height: 2px;
   margin: 20px auto 0;
   background: color-mix(in srgb, var(--yazi) 20%, transparent);
+  transition: background-color 0.5s ease;
 }
 
 .kis-ilerleme span {
@@ -560,7 +580,9 @@ address {
   height: 100%;
   background: var(--yazi);
   transform-origin: left;
-  transform: scaleX(var(--p));
+  transform: scaleX(0);
+  transition: background-color 0.5s ease;
+  will-change: transform;
 }
 
 /* ───────── Hakkımızda ───────── */

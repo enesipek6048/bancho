@@ -26,10 +26,14 @@ export function Giris() {
     const el = sahne.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let kare = 0;
+    let son = "";
     const guncelle = () => {
       kare = 0;
-      const k = Math.min(1, Math.max(0, window.scrollY / el.offsetHeight));
-      el.style.setProperty("--k", k.toFixed(4));
+      const k = Math.min(1, Math.max(0, window.scrollY / el.offsetHeight)).toFixed(4);
+      // Giriş geçildikten sonra değer sabit kalır; boşuna stil yazılmaz.
+      if (k === son) return;
+      son = k;
+      el.style.setProperty("--k", k);
     };
     const kaydir = () => {
       if (!kare) kare = requestAnimationFrame(guncelle);
