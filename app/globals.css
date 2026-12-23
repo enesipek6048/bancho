@@ -941,6 +941,86 @@ address {
   opacity: 0.55;
 }
 
+/* ───────── Kış teması: kar yağışı ve kar yığını ─────────
+   Kar bileşeni; taneler yalnızca transform ile hareket eder (telefonda ucuz). */
+
+.kar {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kar i {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 45%, rgb(255 255 255 / 0) 72%);
+  opacity: var(--o);
+  transform: translate3d(0, -12px, 0);
+}
+
+/* Krem zeminde beyaz kar kaybolmasın: ince soğuk bir kenar ve gölge */
+.kar-acik i {
+  width: calc(var(--s) * 1.5);
+  height: calc(var(--s) * 1.5);
+  background: radial-gradient(circle, #fff 38%, #cfd9e4 64%, rgb(207 217 228 / 0) 76%);
+  box-shadow: 0 1px 4px rgb(70 90 120 / 0.3);
+  opacity: calc(var(--o) + 0.2);
+}
+
+.kar-dur i {
+  animation-play-state: paused !important;
+}
+
+/* Koyu bantların üst kenarına yığılmış kar */
+.kar-yigini {
+  position: relative;
+  z-index: 6;
+  height: 0;
+  pointer-events: none;
+}
+
+.kar-yigini::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 30' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0 0H420V12.0Q415.5 15.1 411.0 11.9Q392.0 18.4 373.0 12.2Q349.5 18.1 326.0 14.7Q312.5 19.0 299.0 14.9Q285.0 19.3 271.0 7.3Q251.0 15.7 231.0 12.5Q212.0 19.3 193.0 13.5Q175.0 19.1 157.0 7.7Q139.0 17.5 121.0 9.4Q98.0 15.5 75.0 7.8Q55.5 20.2 36.0 13.3Q18.0 19.3 0.0 12.0ZM70 12q2.5 9.0 0 11.5q-2.5 -2.5 0 -11.5ZM310 12q3.4 8.4 0 11.8q-3.4 -3.4 0 -11.8ZM230 12q3.0 6.3 0 9.3q-3.0 -3.0 0 -9.3Z'/%3E%3C/svg%3E") repeat-x top left / 420px 30px;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.18));
+}
+
+.alt {
+  position: relative;
+  overflow: hidden;
+}
+
+.alt .kar {
+  z-index: 0;
+}
+
+.alt > .kap {
+  position: relative;
+  z-index: 1;
+}
+
+.kis .kar {
+  z-index: 2;
+}
+
+@media (max-width: 759px) {
+  /* Telefonda daha az tane */
+  .kar i:nth-child(n + 23) {
+    display: none;
+  }
+}
+
 /* ───────── Geniş ekranlar ───────── */
 
 @media (max-width: 379px) {
@@ -1091,6 +1171,20 @@ address {
     animation: kay 34s linear infinite;
   }
 
+  /* Anahtar karelerde değişken kullanılmaz: animasyon tamamen ekran kartında döner */
+  .kar i {
+    animation: kar-yag-1 linear infinite;
+    animation-duration: var(--t);
+    animation-delay: var(--g);
+    will-change: transform;
+  }
+  .kar i:nth-child(3n + 2) {
+    animation-name: kar-yag-2;
+  }
+  .kar i:nth-child(3n) {
+    animation-name: kar-yag-3;
+  }
+
   .fiyat-paneli {
     animation: yukari-gel 0.45s var(--yumusak) both;
   }
@@ -1112,6 +1206,10 @@ address {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .kar {
+    display: none;
   }
 }
 
@@ -1148,6 +1246,30 @@ html.kilitli {
 @keyframes tane-suzul {
   from { translate: 0 -10px; }
   to { translate: 0 12px; }
+}
+
+@keyframes kar-yag-1 {
+  0% { transform: translate3d(0, -14px, 0); }
+  25% { transform: translate3d(14px, 27vh, 0); }
+  50% { transform: translate3d(0, 55vh, 0); }
+  75% { transform: translate3d(-14px, 82vh, 0); }
+  100% { transform: translate3d(0, 110vh, 0); }
+}
+
+@keyframes kar-yag-2 {
+  0% { transform: translate3d(0, -14px, 0); }
+  25% { transform: translate3d(26px, 27vh, 0); }
+  50% { transform: translate3d(0, 55vh, 0); }
+  75% { transform: translate3d(-26px, 82vh, 0); }
+  100% { transform: translate3d(0, 110vh, 0); }
+}
+
+@keyframes kar-yag-3 {
+  0% { transform: translate3d(0, -14px, 0); }
+  25% { transform: translate3d(38px, 27vh, 0); }
+  50% { transform: translate3d(0, 55vh, 0); }
+  75% { transform: translate3d(-38px, 82vh, 0); }
+  100% { transform: translate3d(0, 110vh, 0); }
 }
 
 @keyframes kay {

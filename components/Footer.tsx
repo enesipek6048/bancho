@@ -1,8 +1,10 @@
+import { Kar } from "@/components/Kar";
 import { isletme } from "@/data/isletme";
 
 export function Footer() {
   return (
     <footer className="alt">
+      <Kar adet={26} tohum={3} />
       <div className="kap alt-ic">
         <p className="alt-ad">{isletme.ad}</p>
         <p>{isletme.slogan}</p>

@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Kar } from "@/components/Kar";
 import bardakDark from "@/public/bardak-dark-latte.png";
 import bardakSalep from "@/public/bardak-salep.png";
 import bardakUbe from "@/public/bardak-ube-latte.png";
@@ -174,6 +175,8 @@ export function KisSahnesi() {
             </div>
           ))}
         </div>
+
+        <Kar adet={40} tohum={21} />
 
         <ul className="kis-bilgiler">
           {ICECEKLER.map((x, n) => (

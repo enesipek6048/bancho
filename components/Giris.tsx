@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { AcikDurumu } from "@/components/AcikDurumu";
+import { Kar } from "@/components/Kar";
 import { isletme } from "@/data/isletme";
 import bardak from "@/public/bardak-dark-latte.png";
 
@@ -48,6 +49,7 @@ export function Giris() {
 
   return (
     <section id="giris" ref={sahne} className="giris">
+      <Kar adet={34} tohum={7} acikZemin />
       <h1 className="giris-baslik">
         <span className="satir">
           <span>Kahven</span> <span>hazır,</span>

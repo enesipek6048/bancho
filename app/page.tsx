@@ -18,12 +18,15 @@ export default function Page() {
       <Header />
       <main>
         <Giris />
+        <div className="kar-yigini" aria-hidden="true" />
         <KisSahnesi />
         <Hakkimizda />
+        <div className="kar-yigini" aria-hidden="true" />
         <Kayan />
         <FiyatListesi />
         <Ziyaret />
       </main>
+      <div className="kar-yigini" aria-hidden="true" />
       <Footer />
       <KaydirmaAnimasyonu />
       <YumusakKaydirma />
