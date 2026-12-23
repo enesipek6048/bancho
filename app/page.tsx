@@ -7,6 +7,7 @@ import { IsletmeSemasi } from "@/components/IsletmeSemasi";
 import { Kayan } from "@/components/Kayan";
 import { KaydirmaAnimasyonu } from "@/components/KaydirmaAnimasyonu";
 import { KisSahnesi } from "@/components/KisSahnesi";
+import { YumusakKaydirma } from "@/components/YumusakKaydirma";
 import { Ziyaret } from "@/components/Ziyaret";
 
 export default function Page() {
@@ -24,6 +25,7 @@ export default function Page() {
       </main>
       <Footer />
       <KaydirmaAnimasyonu />
+      <YumusakKaydirma />
     </>
   );
 }

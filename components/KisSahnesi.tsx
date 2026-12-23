@@ -16,7 +16,6 @@ type Icecek = {
   zemin: string;
   yazi: string;
   vurgu: string;
-  egim: number;
 };
 
 // Kışın öne çıkan üç içecek. Fiyatlar data/menu.ts ile aynı tutulmalı.
@@ -31,7 +30,6 @@ const ICECEKLER: Icecek[] = [
     zemin: "#33201a",
     yazi: "#f6eee2",
     vurgu: "#e8b45a",
-    egim: -6,
   },
   {
     id: "salep",
@@ -43,7 +41,6 @@ const ICECEKLER: Icecek[] = [
     zemin: "#ecdcc0",
     yazi: "#4a2a17",
     vurgu: "#b5632a",
-    egim: 5,
   },
   {
     id: "ube-latte",
@@ -55,7 +52,6 @@ const ICECEKLER: Icecek[] = [
     zemin: "#4b2275",
     yazi: "#f6eee2",
     vurgu: "#d9b8ff",
-    egim: -4,
   },
 ];
 
@@ -69,6 +65,20 @@ const TANELER = [
   [74, 10, 0.7],
 ] as const;
 
+function hexRgb(h: string) {
+  const n = parseInt(h.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function karistir(a: string, b: string, t: number) {
+  const x = hexRgb(a);
+  const y = hexRgb(b);
+  return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(" ")})`;
+}
+
+// Yumuşak geçiş: 0..1 arası düz ilerlemeyi uçlarda yavaşlatır
+const yumusat = (t: number) => t * t * (3 - 2 * t);
+
 export function KisSahnesi() {
   const kap = useRef<HTMLElement>(null);
   const [aktif, setAktif] = useState(0);
@@ -76,14 +86,38 @@ export function KisSahnesi() {
   useEffect(() => {
     const el = kap.current;
     if (!el) return;
+    const ogeler = Array.from(el.querySelectorAll<HTMLElement>("[data-sira]"));
+    const son = ICECEKLER.length - 1;
     let kare = 0;
+    let onceki = -1;
     const guncelle = () => {
       kare = 0;
       const r = el.getBoundingClientRect();
       const yol = el.offsetHeight - window.innerHeight;
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, yol)));
+      // t: 0 → Dark Latte, 1 → Salep, 2 → Ube. Her içecekte biraz durur, aralarda akar.
+      const ham = p * (son + 0.6) - 0.3;
+      const taban = Math.min(son, Math.max(0, Math.floor(ham)));
+      const kesir = Math.min(1, Math.max(0, ham - taban));
+      const gecis = taban >= son ? 0 : yumusat(Math.min(1, Math.max(0, (kesir - 0.35) / 0.65)));
+      const t = taban + gecis;
+
+      const a = ICECEKLER[taban];
+      const b = ICECEKLER[Math.min(son, taban + 1)];
       el.style.setProperty("--p", p.toFixed(4));
-      setAktif(Math.min(ICECEKLER.length - 1, Math.floor(p * ICECEKLER.length)));
+      el.style.setProperty("--zemin", karistir(a.zemin, b.zemin, gecis));
+      el.style.setProperty("--yazi", karistir(a.yazi, b.yazi, gecis));
+      el.style.setProperty("--vurgu", karistir(a.vurgu, b.vurgu, gecis));
+      for (const o of ogeler) {
+        const d = t - Number(o.dataset.sira);
+        o.style.setProperty("--d", d.toFixed(4));
+        o.style.setProperty("--ad", Math.abs(d).toFixed(4));
+      }
+      const yakin = Math.round(t);
+      if (yakin !== onceki) {
+        onceki = yakin;
+        setAktif(yakin);
+      }
     };
     const kaydir = () => {
       if (!kare) kare = requestAnimationFrame(guncelle);
@@ -98,16 +132,8 @@ export function KisSahnesi() {
     };
   }, []);
 
-  const i = ICECEKLER[aktif];
-
   return (
-    <section
-      id="kis"
-      ref={kap}
-      className="kis"
-      aria-labelledby="kis-baslik"
-      style={{ "--zemin": i.zemin, "--yazi": i.yazi, "--vurgu": i.vurgu, "--egim": `${i.egim}deg` } as CSSProperties}
-    >
+    <section id="kis" ref={kap} className="kis" aria-labelledby="kis-baslik">
       <div className="kis-sabit">
         <h2 id="kis-baslik" className="kis-etiket">
           Kış lezzetleri <span>{String(aktif + 1).padStart(2, "0")} / 03</span>
@@ -115,34 +141,30 @@ export function KisSahnesi() {
 
         <div className="kis-adlar" aria-hidden="true">
           {ICECEKLER.map((x, n) => (
-            <p key={x.id} className={n === aktif ? "kis-ad aktif" : "kis-ad"}>
+            <p key={x.id} className="kis-ad" data-sira={n}>
               {x.ad}
             </p>
           ))}
         </div>
 
         <div className="kis-bardak" aria-hidden="true">
-          {TANELER.map(([x, y, b], n) => (
-            <span
-              key={n}
-              className={`tane tane-${i.id}`}
-              style={{ "--x": `${x}%`, "--y": `${y}%`, "--b": b, "--n": n } as CSSProperties}
-            />
-          ))}
           {ICECEKLER.map((x, n) => (
-            <Image
-              key={x.id}
-              src={x.gorsel}
-              alt=""
-              className={n === aktif ? "aktif" : undefined}
-              sizes="(min-width: 900px) 320px, 46vw"
-            />
+            <div key={x.id} className="kis-kupa" data-sira={n}>
+              {TANELER.map(([tx, ty, tb], k) => (
+                <span
+                  key={k}
+                  className={`tane tane-${x.id}`}
+                  style={{ "--x": `${tx}%`, "--y": `${ty}%`, "--b": tb, "--n": k } as CSSProperties}
+                />
+              ))}
+              <Image src={x.gorsel} alt="" sizes="(min-width: 900px) 320px, 46vw" priority={n === 0} />
+            </div>
           ))}
         </div>
 
         <ul className="kis-bilgiler">
           {ICECEKLER.map((x, n) => (
-            <li key={x.id} className={n === aktif ? "kis-bilgi aktif" : "kis-bilgi"} aria-hidden={n !== aktif}>
+            <li key={x.id} className="kis-bilgi" data-sira={n} aria-hidden={n !== aktif}>
               <p className="kis-ust">{x.ust}</p>
               <h3>{x.ad}</h3>
               <p>{x.aciklama}</p>
