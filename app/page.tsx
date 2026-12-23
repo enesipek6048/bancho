@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Giris } from "@/components/Giris";
 import { Hakkimizda } from "@/components/Hakkimizda";
 import { Header } from "@/components/Header";
+import { Imlec } from "@/components/Imlec";
 import { IsletmeSemasi } from "@/components/IsletmeSemasi";
 import { Kayan } from "@/components/Kayan";
 import { KaydirmaAnimasyonu } from "@/components/KaydirmaAnimasyonu";
@@ -26,6 +27,7 @@ export default function Page() {
       <Footer />
       <KaydirmaAnimasyonu />
       <YumusakKaydirma />
+      <Imlec />
     </>
   );
 }

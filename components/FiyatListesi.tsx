@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { konumaKaydir } from "@/lib/kaydirma";
 import { kategoriler, type Kategori } from "@/data/menu";
 
 const SEKMELER = [
@@ -88,6 +89,23 @@ function KategoriTablosu({ kategori }: { kategori: Kategori }) {
 export function FiyatListesi() {
   const [aktif, setAktif] = useState("tumu");
   const sekmeRefleri = useRef<(HTMLButtonElement | null)[]>([]);
+  const sekmeCubugu = useRef<HTMLDivElement>(null);
+
+  // Sekmeler ekranın üstüne yapışınca, seçilen kategorinin başına kaydırılır;
+  // yoksa kullanıcı uzun listenin ortasında boş bir yerde kalırdı.
+  function sec(id: string) {
+    setAktif(id);
+    const cubuk = sekmeCubugu.current;
+    if (!cubuk) return;
+    const ustBosluk = parseFloat(getComputedStyle(cubuk).top) || 0;
+    // Yapışkan çubuğun kendi konumu kayar; sabit referans olarak üstündeki başlık kullanılır.
+    const baslik = cubuk.previousElementSibling;
+    if (!baslik) return;
+    const b = baslik.getBoundingClientRect();
+    const bosluk = parseFloat(getComputedStyle(baslik).marginBottom) || 0;
+    const listeBasi = b.bottom + bosluk + window.scrollY - ustBosluk;
+    if (window.scrollY > listeBasi) konumaKaydir(listeBasi);
+  }
 
   const gorunen = aktif === "tumu" ? kategoriler : kategoriler.filter((k) => k.id === aktif);
 
@@ -102,7 +120,7 @@ export function FiyatListesi() {
     const hedef = hedefler[e.key];
     if (hedef === undefined) return;
     e.preventDefault();
-    setAktif(SEKMELER[hedef].id);
+    sec(SEKMELER[hedef].id);
     sekmeRefleri.current[hedef]?.focus();
   }
 
@@ -110,7 +128,7 @@ export function FiyatListesi() {
     <section id="fiyatlar" className="bolum fiyatlar">
       <div className="kap">
         <h2 className="gorun">Fiyat listesi</h2>
-        <div className="sekmeler" role="tablist" aria-label="Menü kategorileri">
+        <div ref={sekmeCubugu} className="sekmeler" role="tablist" aria-label="Menü kategorileri">
           {SEKMELER.map((s, i) => (
             <button
               key={s.id}
@@ -124,7 +142,7 @@ export function FiyatListesi() {
               aria-controls="fiyat-paneli"
               tabIndex={aktif === s.id ? 0 : -1}
               className="sekme"
-              onClick={() => setAktif(s.id)}
+              onClick={() => sec(s.id)}
               onKeyDown={(e) => klavye(e, i)}
             >
               {s.ad}

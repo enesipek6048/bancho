@@ -643,13 +643,19 @@ address {
 
 /* Fiyat listesi */
 
+/* Uzun listede kategoriler hep elde olsun diye üst çubuğun altına yapışır. */
 .sekmeler {
+  position: sticky;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  z-index: 5;
   display: flex;
   gap: 8px;
   margin: 0 calc(var(--kenar) * -1) 30px;
-  padding: 2px var(--kenar) 6px;
+  padding: 10px var(--kenar) 12px;
   overflow-x: auto;
   scrollbar-width: none;
+  background: var(--krem);
+  box-shadow: 0 1px 0 var(--cizgi);
 }
 
 .sekmeler::-webkit-scrollbar {
@@ -874,6 +880,45 @@ address {
   opacity: 0.8;
 }
 
+/* ───────── İmleç çekirdeği (Imlec bileşeni; yalnızca fareli cihazlarda görünür) ───────── */
+
+.imlec {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 14px;
+  height: 19px;
+  margin: -9.5px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #b07a52, #4e2b19 72%);
+  /* Koyu kış zemininde de seçilsin diye ince krem bir hale */
+  box-shadow:
+    0 0 0 1.5px rgb(246 238 226 / 0.75),
+    0 4px 8px rgb(42 26 18 / 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.imlec::after {
+  content: "";
+  position: absolute;
+  inset: 14% 45%;
+  border-radius: 40%;
+  background: #2e170c;
+}
+
+.imlec.acik {
+  opacity: 1;
+}
+
+/* Düğmenin yazısını kapatmasın */
+.imlec.tiklanir {
+  opacity: 0.55;
+}
+
 /* ───────── Geniş ekranlar ───────── */
 
 @media (max-width: 379px) {
@@ -942,9 +987,30 @@ address {
     grid-column: 1 / -1;
   }
 
+  .sekmeler {
+    top: calc(72px + env(safe-area-inset-top, 0px));
+  }
+
+  /* İki sütun boyları dengeli olsun: ızgara yerine sütun akışı */
   .kategori-izgara {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 64px 56px;
+    display: block;
+    columns: 2;
+    column-gap: 56px;
+  }
+
+  .kategori-izgara .kategori {
+    break-inside: avoid;
+    margin-bottom: 64px;
+  }
+
+  /* Kış sahnesinde dev isim üstte durur; sağdaki açıklama onun üstüne binmez. */
+  .kis-adlar {
+    place-items: start center;
+    padding-top: 13svh;
+  }
+
+  .kis-ad {
+    font-size: min(17rem, 29svh, 22vw);
   }
 
   .kategori-tek {
@@ -1025,6 +1091,10 @@ address {
   html {
     scroll-behavior: auto;
   }
+}
+
+html.kilitli {
+  overflow: hidden;
 }
 
 @keyframes kelime-gel {

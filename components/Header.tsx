@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { isletme } from "@/data/isletme";
+import { kaydirmayiKilitle } from "@/lib/kaydirma";
 import logo from "@/public/logo.png";
 
 const BAGLANTILAR = [
@@ -16,13 +17,18 @@ const BAGLANTILAR = [
 export function Header() {
   const [acik, setAcik] = useState(false);
 
+  // Menü açıkken arkadaki sayfa kaymasın.
   useEffect(() => {
     if (!acik) return;
+    kaydirmayiKilitle(true);
     const kapat = (e: KeyboardEvent) => {
       if (e.key === "Escape") setAcik(false);
     };
     window.addEventListener("keydown", kapat);
-    return () => window.removeEventListener("keydown", kapat);
+    return () => {
+      window.removeEventListener("keydown", kapat);
+      kaydirmayiKilitle(false);
+    };
   }, [acik]);
 
   return (
@@ -45,7 +51,14 @@ export function Header() {
           <ul>
             {BAGLANTILAR.map((b) => (
               <li key={b.href}>
-                <a href={b.href} onClick={() => setAcik(false)}>
+                <a
+                  href={b.href}
+                  onClick={() => {
+                    // Yumuşak kaydırma bu tıklamada linke gidebilsin diye kilit hemen açılır.
+                    kaydirmayiKilitle(false);
+                    setAcik(false);
+                  }}
+                >
                   {b.ad}
                 </a>
               </li>
