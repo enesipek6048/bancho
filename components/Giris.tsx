@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { AcikDurumu } from "@/components/AcikDurumu";
 import { isletme } from "@/data/isletme";
-import bardak from "@/public/bardak.png";
+import bardak from "@/public/bardak-dark-latte.png";
 
 // Bardağın çevresine yukarıdan düşüp asılı kalan çekirdekler:
 // [sol %, üst %, boyut, dönüş, gecikme sn, kaydırmada kayma hızı]

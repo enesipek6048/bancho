@@ -1,11 +1,14 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import bardak from "@/public/bardak.png";
+import bardakDark from "@/public/bardak-dark-latte.png";
+import bardakSalep from "@/public/bardak-salep.png";
+import bardakUbe from "@/public/bardak-ube-latte.png";
 
 type Icecek = {
   id: string;
+  gorsel: StaticImageData;
   ad: string;
   ust: string;
   aciklama: string;
@@ -20,6 +23,7 @@ type Icecek = {
 const ICECEKLER: Icecek[] = [
   {
     id: "dark-latte",
+    gorsel: bardakDark,
     ad: "Dark Latte",
     ust: "Madagaskar vanilyalı",
     aciklama: "Siyah vanilya sosu, espresso ve kadifemsi süt. Koyu, yumuşak ve hafif tatlı.",
@@ -31,6 +35,7 @@ const ICECEKLER: Icecek[] = [
   },
   {
     id: "salep",
+    gorsel: bardakSalep,
     ad: "Salep",
     ust: "Tarçınlı kış klasiği",
     aciklama: "Sıcacık, koyu kıvamlı salep; üstüne bol tarçın. Soğuk akşamların bir numarası.",
@@ -42,6 +47,7 @@ const ICECEKLER: Icecek[] = [
   },
   {
     id: "ube-latte",
+    gorsel: bardakUbe,
     ad: "Ube Latte",
     ust: "Mor rengiyle kışın sürprizi",
     aciklama: "Mor tatlı patatesten ube, espresso ve süt. Vanilyamsı, yumuşak, göz alıcı.",
@@ -123,7 +129,15 @@ export function KisSahnesi() {
               style={{ "--x": `${x}%`, "--y": `${y}%`, "--b": b, "--n": n } as CSSProperties}
             />
           ))}
-          <Image src={bardak} alt="" sizes="(min-width: 900px) 320px, 46vw" />
+          {ICECEKLER.map((x, n) => (
+            <Image
+              key={x.id}
+              src={x.gorsel}
+              alt=""
+              className={n === aktif ? "aktif" : undefined}
+              sizes="(min-width: 900px) 320px, 46vw"
+            />
+          ))}
         </div>
 
         <ul className="kis-bilgiler">

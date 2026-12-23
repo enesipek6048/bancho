@@ -448,7 +448,21 @@ address {
   filter: drop-shadow(0 34px 40px rgb(0 0 0 / 0.28));
 }
 
+.kis-bardak {
+  display: grid;
+}
+
 .kis-bardak img {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(calc(sin(var(--p) * 18.85) * 8px)) scale(0.94);
+  transition:
+    opacity 0.55s ease,
+    transform 0.7s var(--yumusak);
+}
+
+.kis-bardak img.aktif {
+  opacity: 1;
   transform: translateY(calc(sin(var(--p) * 18.85) * 8px));
 }
 
