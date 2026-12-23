@@ -4,7 +4,9 @@ import { Giris } from "@/components/Giris";
 import { Hakkimizda } from "@/components/Hakkimizda";
 import { Header } from "@/components/Header";
 import { IsletmeSemasi } from "@/components/IsletmeSemasi";
+import { Kayan } from "@/components/Kayan";
 import { KaydirmaAnimasyonu } from "@/components/KaydirmaAnimasyonu";
+import { KisSahnesi } from "@/components/KisSahnesi";
 import { Ziyaret } from "@/components/Ziyaret";
 
 export default function Page() {
@@ -14,7 +16,9 @@ export default function Page() {
       <Header />
       <main>
         <Giris />
+        <KisSahnesi />
         <Hakkimizda />
+        <Kayan />
         <FiyatListesi />
         <Ziyaret />
       </main>

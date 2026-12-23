@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Unbounded } from "next/font/google";
+import { Fraunces, Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { isletme } from "@/data/isletme";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // latin-ext: ş, ğ, ı, İ ve ₺ karakterleri için gerekli.
-const unbounded = Unbounded({
+const fraunces = Fraunces({
   subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "opsz"],
   variable: "--font-baslik",
   display: "swap",
 });
@@ -46,13 +48,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#22c7a9",
+  themeColor: "#f6eee2",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="tr" className={`${unbounded.variable} ${instrumentSans.variable}`}>
+    <html lang="tr" className={`${fraunces.variable} ${instrumentSans.variable}`}>
       <body>{children}</body>
     </html>
   );
